@@ -1,6 +1,6 @@
 # Robert Ruelas Portfolio
 
-A responsive personal portfolio website built to showcase my background in technical support, customer success, ecommerce, web development, and my career growth toward Technical opportunities.
+A responsive personal portfolio website built to showcase my background in technical support, customer success, ecommerce, web development, and my career growth toward technical opportunities.
 
 ## Overview
 
@@ -46,7 +46,7 @@ This portfolio highlights my experience supporting customers, solving technical 
 
 ## Project Purpose
 
-This website was created to better position my experience for Technical roles. It connects my background in Apple technical support, customer service leadership, ecommerce, and web development into one professional portfolio.
+This website was created to better position my experience for technical roles. It connects my background in Apple technical support, customer service leadership, ecommerce, and web development into one professional portfolio.
 
 ## Key Focus Areas
 

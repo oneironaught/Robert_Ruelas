@@ -85,16 +85,22 @@ filterButtons.forEach((button) => {
 const formStatus = document.querySelector('#formStatus');
 const submitBtn = document.querySelector('#submitBtn');
 
+function getActiveLanguage() {
+	const lang = document.documentElement.lang;
+	return translations[lang] ? lang : 'en';
+}
+
 if (contactForm) {
 	contactForm.addEventListener('submit', async (event) => {
 		event.preventDefault();
 
 		const formData = new FormData(contactForm);
+		const t = translations[getActiveLanguage()];
 
-		formStatus.textContent = 'Sending...';
+		formStatus.textContent = t.formSending;
 		formStatus.className = 'form-status';
 		submitBtn.disabled = true;
-		submitBtn.textContent = 'Sending...';
+		submitBtn.textContent = t.formSending;
 
 		try {
 			const response = await fetch(contactForm.action, {
@@ -107,20 +113,53 @@ if (contactForm) {
 
 			if (response.ok) {
 				contactForm.reset();
-				formStatus.textContent = 'Thank you! Your message has been sent.';
+				formStatus.textContent = t.formSuccess;
 				formStatus.classList.add('success');
 			} else {
-				formStatus.textContent =
-					'Something went wrong. Please try again or email me directly.';
+				formStatus.textContent = t.formError;
 				formStatus.classList.add('error');
 			}
 		} catch (error) {
-			formStatus.textContent =
-				'There was a connection issue. Please try again or email me directly.';
+			formStatus.textContent = t.formNetworkError;
 			formStatus.classList.add('error');
 		} finally {
+			const currentT = translations[getActiveLanguage()];
 			submitBtn.disabled = false;
-			submitBtn.textContent = 'Send Message';
+			submitBtn.textContent = currentT.contactButton;
+		}
+	});
+}
+
+// Copy email address to clipboard
+if (copyEmail) {
+	copyEmail.addEventListener('click', async () => {
+		const email = copyEmail.textContent.trim();
+		const t = translations[getActiveLanguage()];
+
+		try {
+			if (navigator.clipboard && window.isSecureContext) {
+				await navigator.clipboard.writeText(email);
+			} else {
+				const tempInput = document.createElement('textarea');
+				tempInput.value = email;
+				tempInput.setAttribute('readonly', '');
+				tempInput.style.position = 'absolute';
+				tempInput.style.left = '-9999px';
+				document.body.appendChild(tempInput);
+				tempInput.select();
+				document.execCommand('copy');
+				document.body.removeChild(tempInput);
+			}
+
+			if (formStatus) {
+				formStatus.textContent = t.emailCopied;
+				formStatus.className = 'form-status success';
+			}
+		} catch (error) {
+			if (formStatus) {
+				formStatus.textContent = t.emailCopyError;
+				formStatus.className = 'form-status error';
+			}
 		}
 	});
 }
@@ -176,6 +215,15 @@ const translations = {
 		contactMessage: 'Message',
 		contactButton: 'Send Message',
 		contactNote: 'You can also email me directly:',
+		formSending: 'Sending...',
+		formSuccess: 'Thank you! Your message has been sent.',
+		formError:
+			'Something went wrong. Please try again or email me directly.',
+		formNetworkError:
+			'There was a connection issue. Please try again or email me directly.',
+		emailCopied: 'Email address copied to clipboard.',
+		emailCopyError:
+			'Could not copy automatically. Please copy bobbyruelas@gmail.com manually.',
 
 		valueEyebrow: 'Role Fit',
 		valueTitle: 'Where my experience fits',
@@ -187,16 +235,16 @@ const translations = {
 			'I build practical web and iOS projects using SwiftUI, Firebase, HTML, CSS, and JavaScript, with a focus on usability, clean structure, and continuous improvement. I’m actively expanding my technical skills and eager to apply them in customer-facing technical roles.',
 		valueCardTwoTitle: 'Technical Support and Escalation Management',
 		valueCardTwoText:
-			'My Apple Genius experience strengthened my ability to diagnose issues, document findings, protect customer data, and explain technical solutions clearly. Gather clear reproduction steps, prioritize business impact, communicate status, and partner with support, product, and engineering until resolution.',
+			'My Apple Genius experience strengthened my ability to diagnose issues, document findings, protect customer data, and explain technical solutions clearly. I gather clear reproduction steps, prioritize business impact, communicate status, and partner with support, product, and engineering until resolution.',
 		valueCardThreeTitle: 'Technical Account Management',
 		valueCardThreeText:
-			'I bring customer advocacy, communication, documentation, and relationship-building skills that align with TAM, customer success, and solutions-focused roles. Translate technical guidance into clear training, best practices, how-to guides, and post-resolution documentation.',
+			'I bring customer advocacy, communication, documentation, and relationship-building skills that align with TAM, customer success, and solutions-focused roles. I translate technical guidance into clear training, best practices, how-to guides, and post-resolution documentation.',
 		valueCardFourTitle: 'Operations & Leadership',
 		valueCardFourText:
-			'My Starbucks leadership background gives me experience supporting teams, improving workflows, training partners, and solving problems in fast-paced environments. Connect technical decisions to customer goals like availability, conversion, adoption, operational efficiency, and long-term account health.',
+			'My Starbucks leadership background gives me experience supporting teams, improving workflows, training partners, and solving problems in fast-paced environments. I connect technical decisions to customer goals like availability, conversion, adoption, operational efficiency, and long-term account health.',
 
 		experienceEyebrow: 'Experience',
-		experienceTitle: 'Relevant experience for a Technical role',
+		experienceTitle: 'Relevant experience for a technical role',
 
 		appleTitle: 'Genius — Apple',
 		appleSummary:
@@ -331,6 +379,7 @@ const translations = {
 		namePlaceholder: 'Your name',
 		emailPlaceholder: 'you@example.com',
 		messagePlaceholder: 'Tell me about the role or opportunity...',
+		footerRights: 'All rights reserved.',
 	},
 
 	es: {
@@ -381,6 +430,15 @@ const translations = {
 		contactMessage: 'Mensaje',
 		contactButton: 'Enviar mensaje',
 		contactNote: 'También puedes enviarme un correo directamente:',
+		formSending: 'Enviando...',
+		formSuccess: '¡Gracias! Tu mensaje ha sido enviado.',
+		formError:
+			'Algo salió mal. Inténtalo de nuevo o envíame un correo directamente.',
+		formNetworkError:
+			'Hubo un problema de conexión. Inténtalo de nuevo o envíame un correo directamente.',
+		emailCopied: 'Correo copiado al portapapeles.',
+		emailCopyError:
+			'No se pudo copiar automáticamente. Copia bobbyruelas@gmail.com manualmente.',
 
 		valueEyebrow: 'Compatibilidad Profesional',
 		valueTitle: 'Dónde encaja mi experiencia',
@@ -389,16 +447,16 @@ const translations = {
 
 		valueCardOneTitle: 'Ingeniería de Software',
 		valueCardOneText:
-			'Creo proyectos prácticos web e iOS usando SwiftUI, Firebase, HTML, CSS y JavaScript, con enfoque en usabilidad, estructura clara y mejora continua.',
+			'Creo proyectos prácticos web e iOS usando SwiftUI, Firebase, HTML, CSS y JavaScript, con enfoque en usabilidad, estructura clara y mejora continua. Sigo ampliando mis habilidades técnicas para aplicarlas en roles técnicos orientados al cliente.',
 		valueCardTwoTitle: 'Soporte Técnico y Gestión de Escalaciones',
 		valueCardTwoText:
-			'Mi experiencia como Apple Genius fortaleció mi capacidad para diagnosticar problemas, documentar hallazgos, proteger datos de clientes y explicar soluciones técnicas con claridad. Recolectar pasos de reproducción claros, priorizar impacto en el negocio, comunicar avances y colaborar con soporte, producto e ingeniería hasta la resolución.',
+			'Mi experiencia como Apple Genius fortaleció mi capacidad para diagnosticar problemas, documentar hallazgos, proteger datos de clientes y explicar soluciones técnicas con claridad. Recopilo pasos claros de reproducción, priorizo el impacto en el negocio, comunico avances y colaboro con soporte, producto e ingeniería hasta la resolución.',
 		valueCardThreeTitle: 'Technical Account Management',
 		valueCardThreeText:
-			'Aporto habilidades de defensa del cliente, comunicación, documentación y construcción de relaciones que se alinean con roles de TAM, éxito del cliente y soluciones técnicas. Traducir orientación técnica en capacitación clara, mejores prácticas, guías de uso y documentación posterior a la resolución.',
+			'Aporto habilidades de defensa del cliente, comunicación, documentación y construcción de relaciones que se alinean con roles de TAM, éxito del cliente y soluciones técnicas. Traduzco la orientación técnica en capacitación clara, mejores prácticas, guías de uso y documentación posterior a la resolución.',
 		valueCardFourTitle: 'Operaciones y Liderazgo',
 		valueCardFourText:
-			'Mi experiencia de liderazgo en Starbucks me dio experiencia apoyando equipos, mejorando flujos de trabajo, capacitando partners y resolviendo problemas en ambientes dinámicos. Conectar decisiones técnicas con objetivos del cliente como disponibilidad, conversión, adopción, eficiencia operativa y salud de cuenta a largo plazo.',
+			'Mi experiencia de liderazgo en Starbucks me dio experiencia apoyando equipos, mejorando flujos de trabajo, capacitando partners y resolviendo problemas en ambientes dinámicos. Conecto las decisiones técnicas con objetivos del cliente como disponibilidad, conversión, adopción, eficiencia operativa y salud de cuenta a largo plazo.',
 
 		experienceEyebrow: 'Experiencia',
 		experienceTitle: 'Experiencia relevante para roles técnicos',
@@ -429,7 +487,7 @@ const translations = {
 
 		behaviorTitle: 'Terapeuta Conductual — The Shape of Behavior',
 		behaviorSummary:
-			'Apliqué análisis conductual, recopilación de datos, comunicación con familias y planificación de intervenciones en un entorno altamente detallado.',
+			'Apliqué análisis conductual, recopilación de datos, comunicación con familias y planificación de intervenciones en un entorno de atención altamente orientado al detalle.',
 		behaviorBulletOne:
 			'Utilicé observación estructurada y recopilación de datos para apoyar planes de tratamiento individualizados.',
 		behaviorBulletTwo:
@@ -541,11 +599,13 @@ const translations = {
 		namePlaceholder: 'Tu nombre',
 		emailPlaceholder: 'tu@ejemplo.com',
 		messagePlaceholder: 'Cuéntame sobre el rol o la oportunidad...',
+		footerRights: 'Todos los derechos reservados.',
 	},
 };
 
 function setLanguage(language) {
-	const selectedTranslations = translations[language];
+	const resolvedLanguage = translations[language] ? language : 'en';
+	const selectedTranslations = translations[resolvedLanguage];
 
 	document.querySelectorAll('[data-i18n]').forEach((element) => {
 		const key = element.getAttribute('data-i18n');
@@ -563,11 +623,12 @@ function setLanguage(language) {
 		}
 	});
 
-	document.documentElement.lang = language;
-	localStorage.setItem('preferredLanguage', language);
+	document.documentElement.lang = resolvedLanguage;
+	localStorage.setItem('preferredLanguage', resolvedLanguage);
 
 	if (languageToggle) {
-		languageToggle.textContent = language === 'en' ? 'Español' : 'English';
+		languageToggle.textContent =
+			resolvedLanguage === 'en' ? 'Español' : 'English';
 	}
 }
 

@@ -5,7 +5,7 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="description"
-		content="Welcome to my portfolio! I am a bilingual technical support professional with Apple, ecommerce, customer service, and web development experience, focused on growing into new Technical roles." />
+		content="Welcome to my portfolio! I am a bilingual technical support professional with Apple, ecommerce, customer service, and web development experience, focused on growing into new technical roles." />
 	<title>Robert Ruelas | Portfolio</title>
 
 	<!-- Favicon -->
@@ -22,8 +22,8 @@
 	<link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
-	<header class="site-header" id="#top">
+<body id="top">
+	<header class="site-header">
 		<nav class="navbar container" aria-label="Main navigation">
 			<a class="brand" href="#top" aria-label="Robert Ruelas home">
 				<span class="brand-mark">RR</span>
@@ -37,13 +37,13 @@
 			</button>
 
 			<ul class="nav-menu" id="navMenu">
-				<li><a href="#about">About</a></li>
-				<li><a href="#value">Values</a></li>
-				<li><a href="#experience">Experience</a></li>
-				<li><a href="#projects">Projects</a></li>
-				<li><a href="#skills">Skills</a></li>
+				<li><a href="#about" data-i18n="navAbout">About</a></li>
+				<li><a href="#value" data-i18n="navValue">Values</a></li>
+				<li><a href="#experience" data-i18n="navExperience">Experience</a></li>
+				<li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+				<li><a href="#skills" data-i18n="navSkills">Skills</a></li>
 				<li>
-					<a class="nav-cta" href="#contact">Contact</a>
+					<a class="nav-cta" href="#contact" data-i18n="navContact">Contact</a>
 				</li>
 				<li>
 					<button class="language-toggle" id="languageToggle" type="button">
@@ -59,10 +59,10 @@
 			<div class="container hero-grid">
 				<div class="hero-copy reveal">
 					<p class="eyebrow" data-i18n="heroEyebrow">
-						"Technical Support • Software Engineering • Customer Success"
+						Technical Support • Software Engineering • Customer Success
 					</p>
 					<h1 data-i18n="heroTitle">
-						Technical support professional building toward Technical roles.
+						People-focused technology. Reliable support. Practical software solutions.
 					</h1>
 					<p class="hero-text" data-i18n="heroText">
 						I combine Apple technical support, Starbucks operations leadership, and hands-on web and iOS
@@ -181,7 +181,8 @@
 						<p data-i18n="valueCardOneText">
 							I build practical web and iOS projects using SwiftUI, Firebase, HTML, CSS, and JavaScript,
 							with a focus on usability,
-							clean structure, and continuous improvement.
+							clean structure, and continuous improvement. I’m actively expanding my technical skills and
+							eager to apply them in customer-facing technical roles.
 						</p>
 					</article>
 
@@ -191,7 +192,9 @@
 						<p data-i18n="valueCardTwoText">
 							My Apple Genius experience strengthened my ability to diagnose issues, document findings,
 							protect customer data, and
-							explain technical solutions clearly.
+							explain technical solutions clearly. I gather clear reproduction steps, prioritize business
+							impact, communicate status, and partner with support, product, and engineering until
+							resolution.
 						</p>
 					</article>
 
@@ -201,7 +204,8 @@
 						<p data-i18n="valueCardThreeText">
 							I bring customer advocacy, communication, documentation, and relationship-building skills
 							that align with TAM, customer
-							success, and solutions-focused roles.
+							success, and solutions-focused roles. I translate technical guidance into clear training,
+							best practices, how-to guides, and post-resolution documentation.
 						</p>
 					</article>
 
@@ -210,7 +214,7 @@
 						<h3 data-i18n="valueCardFourTitle">Operations & Leadership</h3>
 						<p data-i18n="valueCardFourText">
 							My Starbucks leadership background gives me experience supporting teams, improving
-							workflows, training partners, and solving problems in fast-paced environments. Connect
+							workflows, training partners, and solving problems in fast-paced environments. I connect
 							technical decisions to customer goals like availability, conversion, adoption, operational
 							efficiency, and long-term account health.
 						</p>
@@ -227,41 +231,41 @@
 						Experience
 					</p>
 					<h2 data-i18n="experienceTitle">
-						Relevant experience for a Technical role
+						Relevant experience for a technical role
 					</h2>
 				</div>
 
-				<article class="timeline-item reveal">
-					<div class="timeline-date">2007 – Present</div>
-					<div class="timeline-card">
-						<h3 data-i18n="starbucksTitle">Manager — Starbucks</h3>
-						<p class="role-summary" data-i18n="starbucksSummary">
-							Led daily operations, customer connection, team coaching,
-							scheduling, inventory, cash handling, and service recovery in a
-							high-volume environment.
-						</p>
-						<ul>
-							<li data-i18n="starbucksBulletOne">
-								Coached partners on customer experience, operational
-								standards, and performance expectations.
-							</li>
-							<li data-i18n="starbucksBulletTwo">
-								Balanced customer needs, staffing, inventory, and business
-								priorities while maintaining service quality.
-							</li>
-							<li data-i18n="starbucksBulletThree">
-								Resolved customer concerns with empathy, accountability, and
-								practical next steps.
-							</li>
-							<li data-i18n="starbucksBulletFour">
-								Volunteered with Starbucks at the RGV Food Bank, supporting
-								community service and team engagement.
-							</li>
-						</ul>
-					</div>
-				</article>
-
 				<div class="timeline">
+					<article class="timeline-item reveal">
+						<div class="timeline-date">2007 – Present</div>
+						<div class="timeline-card">
+							<h3 data-i18n="starbucksTitle">Manager — Starbucks</h3>
+							<p class="role-summary" data-i18n="starbucksSummary">
+								Led daily operations, customer connection, team coaching,
+								scheduling, inventory, cash handling, and service recovery in a
+								high-volume environment.
+							</p>
+							<ul>
+								<li data-i18n="starbucksBulletOne">
+									Coached partners on customer experience, operational
+									standards, and performance expectations.
+								</li>
+								<li data-i18n="starbucksBulletTwo">
+									Balanced customer needs, staffing, inventory, and business
+									priorities while maintaining service quality.
+								</li>
+								<li data-i18n="starbucksBulletThree">
+									Resolved customer concerns with empathy, accountability, and
+									practical next steps.
+								</li>
+								<li data-i18n="starbucksBulletFour">
+									Volunteered with Starbucks at the RGV Food Bank, supporting
+									community service and team engagement.
+								</li>
+							</ul>
+						</div>
+					</article>
+
 					<article class="timeline-item reveal">
 						<div class="timeline-date">2018 – 2024</div>
 						<div class="timeline-card">
@@ -414,8 +418,8 @@
 						</div>
 						<h3 data-i18n="utrTitle">Unified Tech Repair</h3>
 						<p data-i18n="utrText">
-							A professional service website for Apple repair,
-							troubleshooting, and technology support services.
+							A service-focused website and app concept for a technical repair business, designed around
+							clear service information, appointment flow, customer trust, and practical support needs.
 						</p>
 						<ul>
 							<li data-i18n="utrBulletOne">
@@ -654,7 +658,7 @@
 
 	<footer class="footer">
 		<div class="container footer-grid">
-			<p>© <span id="year"></span> Robert Ruelas. All rights reserved.</p>
+			<p>© <span id="year"></span> Robert Ruelas. <span data-i18n="footerRights">All rights reserved.</span></p>
 
 			<div class="footer-links">
 				<a href="https://www.linkedin.com/in/robertruelas87/" target="_blank" rel="noopener"
